@@ -1,0 +1,5 @@
+﻿EVALUATE
+VAR MetricsAll = ROW("Filter","All","Lines",[Lines],"Sales",[Total Sales],"Profit",[Total Profit],"Orders",[Orders],"Customers",[Customers],"Margin",[Margin],"AOV",[AOV])
+VAR MetricsMonth = CALCULATETABLE(ROW("Filter","2016-02","Lines",[Lines],"Sales",[Total Sales],"Profit",[Total Profit],"Orders",[Orders],"Customers",[Customers],"Margin",[Margin],"AOV",[AOV]), DimDate[Month]="2016-02")
+VAR MetricsGroup = CALCULATETABLE(ROW("Filter","Furniture / South","Lines",[Lines],"Sales",[Total Sales],"Profit",[Total Profit],"Orders",[Orders],"Customers",[Customers],"Margin",[Margin],"AOV",[AOV]), DimProduct[Category]="Furniture",DimGeography[Region]="South")
+RETURN UNION(MetricsAll,MetricsMonth,MetricsGroup)

@@ -1,0 +1,14 @@
+.venv/
+__pycache__/
+.ipynb_checkpoints/
+*.xls*
+data/processed/*
+!data/processed/.gitkeep
+reports/results/
+*.pbix
+*.sqlite
+.runtime/
+.env
+powerbi/local/
+**/.pbi/
+*.pbit

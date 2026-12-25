@@ -1,0 +1,13 @@
+{
+  "name": "Retail Ledger",
+  "dataColors": [
+    "#165581",
+    "#00736B",
+    "#A54216",
+    "#664A91",
+    "#785600"
+  ],
+  "background": "#FFFFFF",
+  "foreground": "#122F46",
+  "tableAccent": "#165581"
+}

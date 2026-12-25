@@ -1,0 +1,597 @@
+{
+  "compatibilityLevel": 1606,
+  "model": {
+    "annotations": [
+      {
+        "name": "PBI_QueryOrder",
+        "value": "[\"FactSales\",\"DimCustomer\",\"DimDate\",\"DimProduct\",\"DimGeography\",\"Refresh\",\"DataFolder\",\"LoadTable\"]"
+      },
+      {
+        "name": "PBI_ProTooling",
+        "value": "[\"DevMode\"]"
+      }
+    ],
+    "culture": "en-US",
+    "dataAccessOptions": {
+      "legacyRedirects": true,
+      "returnErrorValuesAsNull": true
+    },
+    "defaultPowerBIDataSourceVersion": "powerBI_V3",
+    "expressions": [
+      {
+        "name": "DataFolder",
+        "annotations": [
+          {
+            "name": "PBI_ResultType",
+            "value": "Text"
+          }
+        ],
+        "expression": "\"C:\\Retail\\data\\processed\" meta [IsParameterQuery=true, Type=\"Text\", IsParameterQueryRequired=true]",
+        "kind": "m",
+        "lineageTag": "4abe4cfc-3b2b-4c03-90d4-c814b2b8303e"
+      },
+      {
+        "name": "LoadTable",
+        "expression": [
+          "(tableName as text) as table =>",
+          "let",
+          "    Source = Csv.Document(File.Contents(DataFolder & \"\\\" & tableName & \".csv\"),",
+          "        [Delimiter=\",\",Encoding=65001,QuoteStyle=QuoteStyle.Csv]),",
+          "    Headers = Table.PromoteHeaders(Source,[PromoteAllScalars=true]),",
+          "    Types = List.Transform(Table.ColumnNames(Headers), (col) => {col,",
+          "        if List.Contains({\"OrderDate\",\"ShipDate\",\"FirstOrder\",\"LastOrder\"},col) then type date",
+          "        else if List.Contains({\"RowID\",\"Year\",\"Interior\",\"Quantity\",\"ProductKey\",\"CustomerKey\",\"GeographyKey\"},col) then Int64.Type",
+          "        else if List.Contains({\"Sales\",\"Profit\",\"Discount\"},col) then type number",
+          "        else type text}),",
+          "    Result = Table.TransformColumnTypes(Headers,Types,\"en-US\")",
+          "in Result"
+        ],
+        "kind": "m",
+        "lineageTag": "ba4fb5b5-ab47-44c8-91fb-ed5b5b318a72"
+      }
+    ],
+    "relationships": [
+      {
+        "name": "24fda0cb-5e48-5d6c-84ef-d85693f140b6",
+        "fromColumn": "CustomerKey",
+        "fromTable": "FactSales",
+        "toColumn": "CustomerKey",
+        "toTable": "DimCustomer"
+      },
+      {
+        "name": "38185825-ed6f-59a6-813b-c7489531fa33",
+        "fromColumn": "OrderDate",
+        "fromTable": "FactSales",
+        "toColumn": "OrderDate",
+        "toTable": "DimDate"
+      },
+      {
+        "name": "f3f52bc1-5176-5adc-a9f6-67a873390d78",
+        "fromColumn": "ProductKey",
+        "fromTable": "FactSales",
+        "toColumn": "ProductKey",
+        "toTable": "DimProduct"
+      },
+      {
+        "name": "771f9de4-a7a1-532c-bae3-b49b490d151e",
+        "fromColumn": "GeographyKey",
+        "fromTable": "FactSales",
+        "toColumn": "GeographyKey",
+        "toTable": "DimGeography"
+      }
+    ],
+    "sourceQueryCulture": "en-US",
+    "tables": [
+      {
+        "name": "FactSales",
+        "columns": [
+          {
+            "name": "RowID",
+            "dataType": "int64",
+            "lineageTag": "def271b5-8bf0-4522-a9ed-ff7e4d0b9378",
+            "sourceColumn": "RowID",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "OrderID",
+            "dataType": "string",
+            "lineageTag": "7cd5f541-ce61-49ae-a883-acfb2c4751a8",
+            "sourceColumn": "OrderID",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "OrderDate",
+            "annotations": [
+              {
+                "name": "UnderlyingDateTimeDataType",
+                "value": "Date"
+              }
+            ],
+            "dataType": "dateTime",
+            "formatString": "yyyy-MM-dd",
+            "lineageTag": "0808b7ac-a1ff-4964-8092-c00bc76faa98",
+            "sourceColumn": "OrderDate",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "ShipDate",
+            "annotations": [
+              {
+                "name": "UnderlyingDateTimeDataType",
+                "value": "Date"
+              }
+            ],
+            "dataType": "dateTime",
+            "formatString": "yyyy-MM-dd",
+            "lineageTag": "9882e3be-9d8a-45f6-9d6e-faeb3099b789",
+            "sourceColumn": "ShipDate",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "ShipMode",
+            "dataType": "string",
+            "lineageTag": "13d8eed9-80ac-454f-8624-f52107030cfc",
+            "sourceColumn": "ShipMode",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "ProductKey",
+            "dataType": "int64",
+            "lineageTag": "c2d65882-bf8b-4a9e-81b7-9d8da1074942",
+            "sourceColumn": "ProductKey",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "CustomerKey",
+            "dataType": "int64",
+            "lineageTag": "a3eacde9-8fc1-4e04-8d6c-970372899f50",
+            "sourceColumn": "CustomerKey",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "GeographyKey",
+            "dataType": "int64",
+            "lineageTag": "8865d5da-059b-48c3-a411-e3f193f80e4e",
+            "sourceColumn": "GeographyKey",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "Sales",
+            "dataType": "double",
+            "lineageTag": "5872a506-3314-4851-a219-0b28be7001a5",
+            "sourceColumn": "Sales",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "Profit",
+            "dataType": "double",
+            "lineageTag": "4fb6cd6e-8f32-4ad5-8bcf-0c74da9762d1",
+            "sourceColumn": "Profit",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "Quantity",
+            "dataType": "int64",
+            "lineageTag": "2310ae50-423c-4352-b18f-14f2a945e80a",
+            "sourceColumn": "Quantity",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "Discount",
+            "dataType": "double",
+            "formatString": "0%",
+            "lineageTag": "09d08e92-b6fd-4b30-86ed-f8dbb95bbeda",
+            "sourceColumn": "Discount",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "Band",
+            "dataType": "string",
+            "lineageTag": "83040e74-7c22-431a-aa42-f8af9126158e",
+            "sourceColumn": "Band",
+            "summarizeBy": "none"
+          }
+        ],
+        "lineageTag": "6ec17af8-707d-43d5-aee6-a0f9743741cf",
+        "measures": [
+          {
+            "name": "Total Sales",
+            "expression": "SUM(FactSales[Sales])",
+            "formatString": "#,0.00",
+            "lineageTag": "d028f46a-11ec-4a5d-96dd-58a8797071f2"
+          },
+          {
+            "name": "Total Profit",
+            "expression": "SUM(FactSales[Profit])",
+            "formatString": "#,0.00",
+            "lineageTag": "137958a8-2a58-4357-882c-eadee09f1e41"
+          },
+          {
+            "name": "Margin",
+            "expression": "DIVIDE([Total Profit], [Total Sales])",
+            "formatString": "0.00%",
+            "lineageTag": "bd4b4e1e-ce07-4325-b800-34529579056d"
+          },
+          {
+            "name": "Orders",
+            "expression": "DISTINCTCOUNT(FactSales[OrderID])",
+            "formatString": "#,0",
+            "lineageTag": "904d8fd8-1ca1-4df2-b954-380e2a2e2dac"
+          },
+          {
+            "name": "Lines",
+            "expression": "COUNTROWS(FactSales)",
+            "formatString": "#,0",
+            "lineageTag": "53c838e0-4ae0-4c35-b120-d968b04223f6"
+          },
+          {
+            "name": "AOV",
+            "expression": "DIVIDE([Total Sales], [Orders])",
+            "formatString": "#,0.00",
+            "lineageTag": "92e30678-694e-4093-9c50-fb73f3afc99a"
+          },
+          {
+            "name": "Customers",
+            "expression": "DISTINCTCOUNT(FactSales[CustomerKey])",
+            "formatString": "#,0",
+            "lineageTag": "7febe5c9-4236-4693-9d1e-0815796b2127"
+          },
+          {
+            "name": "Repeat Customers",
+            "expression": "COUNTROWS(FILTER(VALUES(FactSales[CustomerKey]), [Orders] >= 2))",
+            "formatString": "#,0",
+            "lineageTag": "c00f1d03-798d-4222-8dcb-17e5ea7de7e4"
+          },
+          {
+            "name": "Repeat Rate",
+            "expression": "DIVIDE(COALESCE([Repeat Customers],0), [Customers])",
+            "formatString": "0.00%",
+            "lineageTag": "5d160050-0b53-47cb-923c-9ab7e74e2fc4"
+          },
+          {
+            "name": "Category Sales Share",
+            "expression": "DIVIDE([Total Sales], CALCULATE([Total Sales], ALLSELECTED(DimProduct[Category])))",
+            "formatString": "0.00%",
+            "lineageTag": "7d565661-74cd-4edb-988b-d81f202cbd80"
+          },
+          {
+            "name": "Category Profit Share",
+            "expression": "DIVIDE([Total Profit], CALCULATE([Total Profit], ALLSELECTED(DimProduct[Category])))",
+            "formatString": "0.00%",
+            "lineageTag": "988a4a25-7a5c-4cfd-bf38-afbab1ec6224"
+          },
+          {
+            "name": "Region Sales Share",
+            "expression": "DIVIDE([Total Sales], CALCULATE([Total Sales], ALLSELECTED(DimGeography[Region])))",
+            "formatString": "0.00%",
+            "lineageTag": "1f630bdd-bb51-484e-b915-4176c07d0130"
+          },
+          {
+            "name": "Region Profit Share",
+            "expression": "DIVIDE([Total Profit], CALCULATE([Total Profit], ALLSELECTED(DimGeography[Region])))",
+            "formatString": "0.00%",
+            "lineageTag": "3e3adb56-0950-4072-812a-80fb1a576178"
+          },
+          {
+            "name": "CustomerID Sales Share",
+            "expression": "DIVIDE([Total Sales], CALCULATE([Total Sales], ALLSELECTED(DimCustomer[CustomerID])))",
+            "formatString": "0.00%",
+            "lineageTag": "2b158661-5c6a-41f8-a32e-70409a664821"
+          },
+          {
+            "name": "CustomerID Profit Share",
+            "expression": "DIVIDE([Total Profit], CALCULATE([Total Profit], ALLSELECTED(DimCustomer[CustomerID])))",
+            "formatString": "0.00%",
+            "lineageTag": "b909dade-2419-4539-8b74-17695e69d048"
+          },
+          {
+            "name": "Sales MoM",
+            "expression": [
+              "VAR CurrentEnd = EOMONTH(MAX(DimDate[OrderDate]),0)",
+              "VAR PriorEnd = EOMONTH(CurrentEnd,-1)",
+              "VAR Eligible = HASONEVALUE(DimDate[Month]) &&",
+              "    MIN(DimDate[Interior]) = 1 &&",
+              "    COUNTROWS(DimDate) = DAY(CurrentEnd)",
+              "VAR PriorSales = CALCULATE([Total Sales], FILTER(ALL(DimDate),",
+              "    DimDate[Interior] = 1 && DimDate[OrderDate] > EOMONTH(PriorEnd,-1) &&",
+              "    DimDate[OrderDate] <= PriorEnd))",
+              "RETURN IF(Eligible && NOT ISBLANK([Total Sales]), DIVIDE([Total Sales]-PriorSales, PriorSales))"
+            ],
+            "formatString": "0.00%",
+            "lineageTag": "9bfd7610-cc91-4275-a414-785c47cf862c"
+          },
+          {
+            "name": "Sales YoY",
+            "expression": [
+              "VAR CurrentEnd = EOMONTH(MAX(DimDate[OrderDate]),0)",
+              "VAR PriorEnd = EOMONTH(CurrentEnd,-12)",
+              "VAR Eligible = HASONEVALUE(DimDate[Month]) &&",
+              "    MIN(DimDate[Interior]) = 1 &&",
+              "    COUNTROWS(DimDate) = DAY(CurrentEnd)",
+              "VAR PriorSales = CALCULATE([Total Sales], FILTER(ALL(DimDate),",
+              "    DimDate[Interior] = 1 && DimDate[OrderDate] > EOMONTH(PriorEnd,-1) &&",
+              "    DimDate[OrderDate] <= PriorEnd))",
+              "RETURN IF(Eligible && NOT ISBLANK([Total Sales]), DIVIDE([Total Sales]-PriorSales, PriorSales))"
+            ],
+            "formatString": "0.00%",
+            "lineageTag": "f59cc14c-132a-46d1-9283-86dfed46a649"
+          },
+          {
+            "name": "Source Window",
+            "expression": "FORMAT(MIN('Refresh'[FirstOrder]),\"dd MMM yyyy\") & \" to \" & FORMAT(MAX('Refresh'[LastOrder]),\"dd MMM yyyy\") & \" | Extract \" & MAX('Refresh'[BuiltUTC])",
+            "lineageTag": "46c38337-db60-4c1e-b9ab-27f539063fd6"
+          },
+          {
+            "name": "Loss Amount",
+            "expression": "CALCULATE([Total Profit], KEEPFILTERS(FactSales[Profit] < 0))",
+            "formatString": "#,0.00",
+            "lineageTag": "53801b86-5491-43a4-b7af-3e8d7e5690ee"
+          }
+        ],
+        "partitions": [
+          {
+            "name": "FactSales",
+            "mode": "import",
+            "source": {
+              "expression": "LoadTable(\"FactSales\")",
+              "type": "m"
+            }
+          }
+        ]
+      },
+      {
+        "name": "DimCustomer",
+        "columns": [
+          {
+            "name": "CustomerKey",
+            "dataType": "int64",
+            "isKey": true,
+            "lineageTag": "f136ae7c-6d0d-4855-b255-f9de16d94736",
+            "sourceColumn": "CustomerKey",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "CustomerID",
+            "dataType": "string",
+            "lineageTag": "96e9725d-d64d-40f4-b5d4-a37d52d41f76",
+            "sourceColumn": "CustomerID",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "Segment",
+            "dataType": "string",
+            "lineageTag": "b7d4d6cb-c8c0-44d9-b8ca-212f3bc145ac",
+            "sourceColumn": "Segment",
+            "summarizeBy": "none"
+          }
+        ],
+        "lineageTag": "82e48f2a-cbbe-4bae-82c0-7d42d4966899",
+        "partitions": [
+          {
+            "name": "DimCustomer",
+            "mode": "import",
+            "source": {
+              "expression": "LoadTable(\"DimCustomer\")",
+              "type": "m"
+            }
+          }
+        ]
+      },
+      {
+        "name": "DimDate",
+        "columns": [
+          {
+            "name": "OrderDate",
+            "annotations": [
+              {
+                "name": "UnderlyingDateTimeDataType",
+                "value": "Date"
+              }
+            ],
+            "dataType": "dateTime",
+            "formatString": "yyyy-MM-dd",
+            "isKey": true,
+            "lineageTag": "c6ed922e-c676-48a9-8148-d5920877ce0d",
+            "sourceColumn": "OrderDate",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "Year",
+            "dataType": "int64",
+            "lineageTag": "2ab002b8-39d6-4529-9c7f-2961814f032e",
+            "sourceColumn": "Year",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "Month",
+            "dataType": "string",
+            "lineageTag": "18553f89-3766-4772-96d5-5d77ab022276",
+            "sourceColumn": "Month",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "Interior",
+            "dataType": "int64",
+            "lineageTag": "7edfd17b-c3b3-45a5-ac33-2ebc5c45d7a2",
+            "sourceColumn": "Interior",
+            "summarizeBy": "none"
+          }
+        ],
+        "dataCategory": "Time",
+        "lineageTag": "c585b831-5d2a-4509-aae3-a4d8391ea0dd",
+        "partitions": [
+          {
+            "name": "DimDate",
+            "mode": "import",
+            "source": {
+              "expression": "LoadTable(\"DimDate\")",
+              "type": "m"
+            }
+          }
+        ]
+      },
+      {
+        "name": "DimProduct",
+        "columns": [
+          {
+            "name": "ProductKey",
+            "dataType": "int64",
+            "isKey": true,
+            "lineageTag": "58e048e2-027f-477d-9a16-cda4adcaf026",
+            "sourceColumn": "ProductKey",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "ProductID",
+            "dataType": "string",
+            "lineageTag": "8012d8b5-cc4c-462d-9d4c-2907c966cc56",
+            "sourceColumn": "ProductID",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "ProductName",
+            "dataType": "string",
+            "lineageTag": "760fb19d-f39b-4cb7-b814-1100de1174bc",
+            "sourceColumn": "ProductName",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "Category",
+            "dataType": "string",
+            "lineageTag": "1306c6a7-6a76-4347-a06a-04222828dadb",
+            "sourceColumn": "Category",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "SubCategory",
+            "dataType": "string",
+            "lineageTag": "36e9be04-84f2-49f9-9536-4ef333a12c8a",
+            "sourceColumn": "SubCategory",
+            "summarizeBy": "none"
+          }
+        ],
+        "lineageTag": "18a0b88e-afaa-4ad9-9dfd-87bc43d033d3",
+        "partitions": [
+          {
+            "name": "DimProduct",
+            "mode": "import",
+            "source": {
+              "expression": "LoadTable(\"DimProduct\")",
+              "type": "m"
+            }
+          }
+        ]
+      },
+      {
+        "name": "DimGeography",
+        "columns": [
+          {
+            "name": "GeographyKey",
+            "dataType": "int64",
+            "isKey": true,
+            "lineageTag": "17e2c827-0fe0-42e4-9ade-7ccf1643b163",
+            "sourceColumn": "GeographyKey",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "CountryRegion",
+            "dataType": "string",
+            "lineageTag": "0f98b6e7-8138-4a5a-b1ab-9540bb6771f5",
+            "sourceColumn": "CountryRegion",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "Region",
+            "dataType": "string",
+            "lineageTag": "06888e09-674c-4c60-975b-d10cec1ec18e",
+            "sourceColumn": "Region",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "State",
+            "dataType": "string",
+            "lineageTag": "15b32734-bad2-4069-a7ff-530edf9ad8c2",
+            "sourceColumn": "State",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "City",
+            "dataType": "string",
+            "lineageTag": "06666488-8304-4d7e-ad1e-cbc81b2d285b",
+            "sourceColumn": "City",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "PostalCode",
+            "dataType": "string",
+            "lineageTag": "857e388a-981e-45df-8e66-6bcbccb943cf",
+            "sourceColumn": "PostalCode",
+            "summarizeBy": "none"
+          }
+        ],
+        "lineageTag": "b50c364e-7cce-4bc1-af78-2941bb16ccdd",
+        "partitions": [
+          {
+            "name": "DimGeography",
+            "mode": "import",
+            "source": {
+              "expression": "LoadTable(\"DimGeography\")",
+              "type": "m"
+            }
+          }
+        ]
+      },
+      {
+        "name": "Refresh",
+        "columns": [
+          {
+            "name": "FirstOrder",
+            "annotations": [
+              {
+                "name": "UnderlyingDateTimeDataType",
+                "value": "Date"
+              }
+            ],
+            "dataType": "dateTime",
+            "formatString": "yyyy-MM-dd",
+            "lineageTag": "51bad726-f133-4819-8ae5-7527fb03556d",
+            "sourceColumn": "FirstOrder",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "LastOrder",
+            "annotations": [
+              {
+                "name": "UnderlyingDateTimeDataType",
+                "value": "Date"
+              }
+            ],
+            "dataType": "dateTime",
+            "formatString": "yyyy-MM-dd",
+            "lineageTag": "b635b2a1-0da2-4b28-a6d2-e032c935fe9e",
+            "sourceColumn": "LastOrder",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "BuiltUTC",
+            "dataType": "string",
+            "lineageTag": "adf1a7b2-22f4-4f2f-8302-279d8a0f73ad",
+            "sourceColumn": "BuiltUTC",
+            "summarizeBy": "none"
+          }
+        ],
+        "lineageTag": "12092ac8-8fc1-4757-8d9b-0cff0cfc8961",
+        "partitions": [
+          {
+            "name": "Refresh",
+            "mode": "import",
+            "source": {
+              "expression": "LoadTable(\"Refresh\")",
+              "type": "m"
+            }
+          }
+        ]
+      }
+    ]
+  }
+}

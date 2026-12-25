@@ -1,0 +1,55 @@
+Orders 9994
+                          type  missing  distinct
+Row ID                   int64        0      9994
+Order ID                object        0      5009
+Order Date      datetime64[ns]        0      1236
+Ship Date       datetime64[ns]        0      1334
+Ship Mode               object        0         4
+Customer ID             object        0       793
+Customer Name           object        0       793
+Segment                 object        0         3
+Country/Region          object        0         1
+City                    object        0       531
+State                   object        0        49
+Postal Code            float64       11       630
+Region                  object        0         4
+Product ID              object        0      1862
+Category                object        0         3
+Sub-Category            object        0        17
+Product Name            object        0      1850
+Sales                  float64        0      6144
+Quantity                 int64        0        14
+Discount               float64        0        12
+Profit                 float64        0      7545
+People 4
+          type  missing  distinct
+Person  object        0         4
+Region  object        0         4
+Returns 800
+            type  missing  distinct
+Returned  object        0         1
+Order ID  object        0       296
+                      Sales        Profit
+finite input 2297200.860300 286397.021700
+excluded           0.000000      0.000000
+retained     2297200.860300 286397.021700
+input, excluded, retained, flagged 9994 0 9994 349
+Reason
+ProductID conflict|                   336
+missing postal|                        10
+similar lines|                          2
+missing postal|ProductID conflict|      1
+Name: count, dtype: int64 32
+<StringArray>
+['United States']
+Length: 1, dtype: string 2016-01-03 00:00:00 2019-12-30 00:00:00
+DimProduct 1894
+DimCustomer 793
+DimGeography 632
+DimDate 1461
+FactSales 9994
+Refresh 1
+           Filter  Lines        Sales      Profit  Orders  Customers   Margin        AOV
+              All   9994 2297200.8603 286397.0217    5009        793 0.124672 458.614666
+          2016-02     46    4519.8920    862.3084      28         27 0.190781 161.424714
+Furniture / South    332  117298.6840   6771.2061     278        239 0.057726 421.937712

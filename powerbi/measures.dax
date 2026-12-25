@@ -1,0 +1,55 @@
+Total Sales = SUM(FactSales[Sales])
+
+Total Profit = SUM(FactSales[Profit])
+
+Margin = DIVIDE([Total Profit], [Total Sales])
+
+Orders = DISTINCTCOUNT(FactSales[OrderID])
+
+Lines = COUNTROWS(FactSales)
+
+AOV = DIVIDE([Total Sales], [Orders])
+
+Customers = DISTINCTCOUNT(FactSales[CustomerKey])
+
+Repeat Customers = COUNTROWS(FILTER(VALUES(FactSales[CustomerKey]), [Orders] >= 2))
+
+Repeat Rate = DIVIDE(COALESCE([Repeat Customers],0), [Customers])
+
+Category Sales Share = DIVIDE([Total Sales], CALCULATE([Total Sales], ALLSELECTED(DimProduct[Category])))
+
+Category Profit Share = DIVIDE([Total Profit], CALCULATE([Total Profit], ALLSELECTED(DimProduct[Category])))
+
+Region Sales Share = DIVIDE([Total Sales], CALCULATE([Total Sales], ALLSELECTED(DimGeography[Region])))
+
+Region Profit Share = DIVIDE([Total Profit], CALCULATE([Total Profit], ALLSELECTED(DimGeography[Region])))
+
+CustomerID Sales Share = DIVIDE([Total Sales], CALCULATE([Total Sales], ALLSELECTED(DimCustomer[CustomerID])))
+
+CustomerID Profit Share = DIVIDE([Total Profit], CALCULATE([Total Profit], ALLSELECTED(DimCustomer[CustomerID])))
+
+Sales MoM =
+VAR CurrentEnd = EOMONTH(MAX(DimDate[OrderDate]),0)
+VAR PriorEnd = EOMONTH(CurrentEnd,-1)
+VAR Eligible = HASONEVALUE(DimDate[Month]) &&
+    MIN(DimDate[Interior]) = 1 &&
+    COUNTROWS(DimDate) = DAY(CurrentEnd)
+VAR PriorSales = CALCULATE([Total Sales], FILTER(ALL(DimDate),
+    DimDate[Interior] = 1 && DimDate[OrderDate] > EOMONTH(PriorEnd,-1) &&
+    DimDate[OrderDate] <= PriorEnd))
+RETURN IF(Eligible && NOT ISBLANK([Total Sales]), DIVIDE([Total Sales]-PriorSales, PriorSales))
+
+Sales YoY =
+VAR CurrentEnd = EOMONTH(MAX(DimDate[OrderDate]),0)
+VAR PriorEnd = EOMONTH(CurrentEnd,-12)
+VAR Eligible = HASONEVALUE(DimDate[Month]) &&
+    MIN(DimDate[Interior]) = 1 &&
+    COUNTROWS(DimDate) = DAY(CurrentEnd)
+VAR PriorSales = CALCULATE([Total Sales], FILTER(ALL(DimDate),
+    DimDate[Interior] = 1 && DimDate[OrderDate] > EOMONTH(PriorEnd,-1) &&
+    DimDate[OrderDate] <= PriorEnd))
+RETURN IF(Eligible && NOT ISBLANK([Total Sales]), DIVIDE([Total Sales]-PriorSales, PriorSales))
+
+Source Window = FORMAT(MIN('Refresh'[FirstOrder]),"dd MMM yyyy") & " to " & FORMAT(MAX('Refresh'[LastOrder]),"dd MMM yyyy") & " | Extract " & MAX('Refresh'[BuiltUTC])
+
+Loss Amount = CALCULATE([Total Profit], KEEPFILTERS(FactSales[Profit] < 0))

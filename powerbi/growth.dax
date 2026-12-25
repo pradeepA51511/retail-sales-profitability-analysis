@@ -1,0 +1,3 @@
+﻿EVALUATE
+SUMMARIZECOLUMNS(DimDate[Month], "Sales", [Total Sales], "MoM", [Sales MoM], "YoY", [Sales YoY])
+ORDER BY DimDate[Month]
