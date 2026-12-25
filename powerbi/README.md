@@ -60,12 +60,8 @@ DimGeography.GeographyKey 1 ----> * FactSales.GeographyKey
 10. Add a temporary table of Lines, sales, profit, Orders, Customers, Margin and AOV. Compare with [reconciliation](../reports/reconciliation.csv) for all, February 2016 only, then Furniture and South together with dates reset. Compare unrounded numbers within 0.000001, converting ratios to percent for display. Check monthly growth against monthly.csv including blank boundary comparisons. Check 781 repeat customers at reset. Test all slicers, reset and drill-through. Remove temporary table and save as Retail.pbix locally.
 11. After rerunning Python, use Home > Refresh, confirm extract time and repeat step 10. Update DataFolder if moved. BuiltUTC is pipeline time, independent of Desktop refresh.
 
-## Screenshot checklist after acceptance
 
-- [ ] Overview at reset with dates and KPIs visible
-- [ ] Investigation showing negative bands and line counts
-- [ ] Customer page with a region selected and identifiers masked
-- [ ] Model view with cardinalities and arrows
-- [ ] Reconciliation before removing the temporary table
 
-Review screenshots for paths and identifiers before sharing.
+## Report previews
+
+[Overview](../reports/screenshots/overview.png) · [Profitability](../reports/screenshots/profit.png) · [Customers and regions](../reports/screenshots/customer.png)

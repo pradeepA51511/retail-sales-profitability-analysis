@@ -40,3 +40,8 @@ Measures use visible lines after slicers and chart filters unless noted. SQL rep
 |Sales and profit shares|Group amount / corresponding selected total, percent. Remove only the visual grouping on Category, Region or CustomerID while preserving slicers. Use at that level alone. Profit shares can be negative or exceed 100%.|
 |Band|Zero, (0,10%], (10,20%], (20,30%], above 30%. Right endpoint included. Count transaction lines and distinct baskets separately.|
 |Loss Amount|Sum of negative profit lines in the current selection, in source units. Excludes profitable lines and can differ from net profit.|
+
+
+## Input fingerprint
+
+SHA-256 of the original workbook is `DBC634A4E5D521E8DDFAB2487C8D5CA6DDABDCA6139726F8241BA780F7356766`. In PowerShell run `Get-FileHash data/raw/sample_-_superstore.xls` to compare.
