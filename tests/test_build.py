@@ -1,8 +1,9 @@
-﻿import unittest
+import unittest
 import tempfile
 from pathlib import Path
 import pandas as pd
 from src import build
+from fixtures import orders
 
 class Checks(unittest.TestCase):
     def setUp(self):
@@ -10,7 +11,7 @@ class Checks(unittest.TestCase):
         self.addCleanup(temp.cleanup)
         self.addCleanup(setattr,build,'OUT',build.OUT)
         build.OUT = Path(temp.name)
-        self.x = pd.read_excel(next((build.ROOT/'data/raw').glob('*.xls')),nrows=6)
+        self.x = orders()
 
     def test_schema(self):
         with self.assertRaises(ValueError):
@@ -30,3 +31,24 @@ class Checks(unittest.TestCase):
         self.x.loc[1,'Segment']='conflict'
         with self.assertRaises(ValueError):
             build.clean(self.x)
+
+
+    def test_missing_postal_code_is_retained(self):
+        self.x.loc[0, 'Postal Code'] = None
+        result = build.clean(self.x)
+        self.assertEqual(len(result), 6)
+        self.assertTrue(pd.isna(result.iloc[0].PostalCode))
+        self.assertEqual(result.iloc[1].PostalCode, '01234')
+
+    def test_negative_profit_and_shared_order_lines_are_retained(self):
+        result = build.clean(self.x)
+        self.assertEqual(len(result), 6)
+        self.assertEqual(result.OrderID.nunique(), 5)
+        self.assertEqual(result.Profit.sum(), 90.0)
+
+    def test_invalid_discount_is_quarantined(self):
+        self.x.loc[0, 'Discount'] = 1.5
+        result = build.clean(self.x)
+        self.assertEqual(len(result), 5)
+        rejected = pd.read_csv(build.OUT / 'rejected.csv')
+        self.assertIn('discount outside 0-1', rejected.iloc[0].Reason)

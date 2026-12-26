@@ -1,4 +1,4 @@
-﻿from pathlib import Path
+from pathlib import Path
 import sqlite3
 import numpy as np
 import pandas as pd
@@ -89,7 +89,8 @@ def model(d):
 
 def reconcile(d,db):
     rows=[]
-    month = sorted(d.OrderDate.dt.strftime('%Y-%m').unique())[1]
+    months = sorted(d.OrderDate.dt.strftime('%Y-%m').unique())
+    month = months[min(1, len(months) - 1)]
     cat,reg = d.iloc[0][['Category','Region']]
     for label,mask,condition,args in [
         ('All',d.RowID.notna(),'1',()),
@@ -106,6 +107,7 @@ def reconcile(d,db):
     print(r.to_string(index=False))
 
 def main():
+    OUT.mkdir(exist_ok=True, parents=True)
     RESULT.mkdir(exist_ok=True,parents=True)
     path, = [p for p in (ROOT/'data/raw').glob('*') if p.suffix in ['.xls','.xlsx','.csv']]
     sheets = {'Orders':pd.read_csv(path,dtype=str)} if path.suffix=='.csv' else pd.read_excel(path,sheet_name=None)
@@ -132,5 +134,6 @@ def main():
 
 if __name__=='__main__':
     main()
+
 
 

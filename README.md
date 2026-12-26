@@ -61,8 +61,20 @@ The [pipeline](src/build.py) validates the workbook, rebuilds the CSVs and SQLit
 
 ## How the numbers were checked
 
-Five automated tests passed. Python, SQLite and Power BI agreed on the [full sample, February 2016 and Furniture in the South](reports/reconciliation.csv). The [monthly DAX query](powerbi/growth.dax) also matched SQLite for all 48 months, including the months where growth is blank. The [verification record](powerbi/README.md#verification-record) lists the remaining interaction checks.
+The original workbook verification recorded five passing tests. Python, SQLite and Power BI agreed on the [full sample, February 2016 and Furniture in the South](reports/reconciliation.csv). The [monthly DAX query](powerbi/growth.dax) also matched SQLite for all 48 months, including the months where growth is blank. The [verification record](powerbi/README.md#verification-record) lists the remaining interaction checks.
 
 ## About this sample
 
 This is an educational project. The original download link and redistribution terms were unavailable. The repository includes the report definition and aggregate results. The workbook, customer-level exports and populated Power BI file stay local.
+
+
+## Run the automated checks without the workbook
+
+```bash
+python -m pip install -r requirements-test.txt
+python -m unittest discover -s tests -v
+```
+
+The regression suite creates six invented order lines in temporary directories. It checks schema rejection, duplicate-line quarantine, dimension keys, conflicting customers, missing postal codes, negative profit, invalid discounts, CSV/SQLite reconciliation and a one-month input. No private workbook or existing processed exports are required, and the tests do not overwrite published analysis results. GitHub Actions runs the same checks.
+
+These synthetic tests validate pipeline behavior. Reproducing the published sample totals still requires the authorized workbook described above; the Power BI interaction checks remain separate.
